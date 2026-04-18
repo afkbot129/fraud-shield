@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 p-4 mb-4">
+            <h4>Analyze New Transaction</h4>
+            <form action="/predict" method="POST" class="row g-3 mt-2">
+                <div class="col-md-6">
+                    <label class="form-label">Time Offset (Seconds)</label>
+                    <input type="number" name="time" class="form-control" placeholder="e.g. 45000" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Transaction Amount ($)</label>
+                    <input type="number" name="amount" step="any" class="form-control" placeholder="e.g. 250.00" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary px-4">Run AI Diagnostic</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card shadow-sm border-0 p-4">
+            <h5>Recent Activity</h5>
+            <table class="table mt-2">
+                <thead><tr><th>Amt</th><th>Risk</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for r in recent %}
+                    <tr>
+                        <td>${{ r.amount }}</td>
+                        <td>{{ r.risk_score }}%</td>
+                        <td><span class="badge {% if r.status == 'REJECTED' %}bg-danger{% else %}bg-success{% endif %}">{{ r.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-4 mb-4 text-center">
+            <p class="text-muted mb-0">Total Checks</p>
+            <h2 class="display-4 fw-bold">{{ total }}</h2>
+        </div>
+        <div class="card shadow-sm border-0 p-4">
+            <h5>Feature Importance</h5>
+            <canvas id="featChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    new Chart(document.getElementById('featChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Time', 'Amount'],
+            datasets: [{ data: {{ feat_imp | tojson }}, backgroundColor: ['#0d6efd', '#ffc107'] }]
+        }
+    });
+</script>
+{% endblock %}

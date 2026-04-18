@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-person-circle"></i> User Profile</h2>
+
+<div class="card shadow-sm border-0 p-4">
+    <div class="row align-items-center">
+        <div class="col-md-2 text-center">
+            <i class="bi bi-person-badge text-primary" style="font-size: 5rem;"></i>
+        </div>
+        <div class="col-md-10">
+            <h3>{{ user.username }}</h3>
+            <p class="text-muted mb-1">Role: <span class="badge bg-info text-dark">{{ user.role }}</span></p>
+            <p class="text-muted small">Account Email: {{ user.email }}</p>
+            <p class="text-muted small">Registered: {{ user.joined.strftime('%Y-%m-%d') }}</p>
+        </div>
+    </div>
+    <hr>
+    <div class="mt-2">
+        <h5>Account Security</h5>
+        <button class="btn btn-sm btn-outline-secondary me-2">Change Password</button>
+        <button class="btn btn-sm btn-outline-secondary">Enable 2FA</button>
+    </div>
+</div>
+{% endblock %}
